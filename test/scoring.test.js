@@ -29,6 +29,9 @@ test('phrases match whole words and numbers only', () => {
   assert.equal(checkAnswer(rules([['100']]), 'Order 1007').passed, false);
   assert.equal(checkAnswer(rules([['$50']]), 'Free over $50.').passed, true);
   assert.equal(checkAnswer(rules([['$50']]), 'Free over $500.').passed, false);
+  assert.equal(checkAnswer(rules([['$50']]), 'Free over $50,000.').passed, false);
+  assert.equal(checkAnswer(rules([['$50']]), 'Free over $50.99.').passed, false);
+  assert.equal(checkAnswer(rules([['99']]), 'It costs $4.99.').passed, false);
 });
 
 test('an empty answer fails even without rules', () => {

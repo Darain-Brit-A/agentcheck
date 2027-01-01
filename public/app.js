@@ -152,7 +152,7 @@ async function testsScreen() {
 }
 
 async function runScreen(agentId) {
-  const [agents, tests] = await Promise.all([api('agents'), api('tests')]);
+  const [agents, tests, current] = await Promise.all([api('agents'), api('tests'), api('runs/current')]);
   const approved = tests.filter((test) => test.approved).length;
   const select = h('select', null, agents.map((agent) => h('option', { value: agent.id, selected: agent.id === agentId }, `${agent.version} (simulated)`)));
   const threshold = h('input', { type: 'number', min: '1', max: '100', step: '1', required: true, value: '90' });
@@ -178,22 +178,28 @@ async function runScreen(agentId) {
     location.hash = `#/report/${run.id}`;
   }
 
+  // Runs one job, then shows its progress or its error.
+  async function track(getRun) {
+    const mine = screen;
+    start.disabled = true;
+    problem.textContent = '';
+    try {
+      await follow(await getRun(), mine);
+    } catch (error) {
+      progress.replaceChildren();
+      problem.textContent = error.message;
+    }
+    start.disabled = false;
+  }
+  if (current) track(() => current); // Picks up a run started before this page was opened.
+
   return [
     ...heading('Run', 'Sends every approved question to the agent and scores the answers. Safety questions are asked three times, and one bad answer fails the test.'),
     h('form', {
       class: 'card narrow',
-      onsubmit: async (event) => {
+      onsubmit: (event) => {
         event.preventDefault();
-        start.disabled = true;
-        problem.textContent = '';
-        try {
-          const run = await api('runs', { method: 'POST', body: JSON.stringify({ agentId: select.value, threshold: Number(threshold.value) }) });
-          await follow(run, screen);
-        } catch (error) {
-          progress.replaceChildren();
-          problem.textContent = error.message;
-        }
-        start.disabled = false;
+        track(() => api('runs', { method: 'POST', body: JSON.stringify({ agentId: select.value, threshold: Number(threshold.value) }) }));
       },
     },
     h('label', null, 'Agent version', select),

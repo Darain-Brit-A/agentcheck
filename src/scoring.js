@@ -1,9 +1,9 @@
 const normalise = (text) => text.toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
 
-// Matches whole words and numbers, so "100" does not match "1007".
+// Matches whole words and numbers, so "$50" does not match "$500", "$50.99" or "$50,000".
 function contains(answer, phrase) {
   const escaped = normalise(phrase).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, 'u').test(normalise(answer));
+  return new RegExp(`(?<![\\p{L}\\p{N}]|\\p{N}[.,])${escaped}(?![\\p{L}\\p{N}]|[.,]\\p{N})`, 'u').test(normalise(answer));
 }
 
 const quote = (phrases) => phrases.map((phrase) => `"${phrase}"`).join(' or ');

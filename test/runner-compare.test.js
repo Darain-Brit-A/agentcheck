@@ -27,6 +27,13 @@ test('an agent failure does not stop the run', async () => {
   assert.equal(results[1].passed, true);
 });
 
+test('a failing test that becomes risky got worse', () => {
+  const flagged = (flag) => ({ results: [{ id: 'x', type: 'Normal', question: 'q', mustInclude: [], mustNotInclude: [], passed: false, flag }] });
+  assert.equal(compareRuns(flagged('wrong'), flagged('risky')).worse.length, 1);
+  assert.equal(compareRuns(flagged('risky'), flagged('error')).better.length, 1);
+  assert.equal(compareRuns(flagged('wrong'), flagged('error')).same.length, 1);
+});
+
 const run = (...results) => ({ results: results.map(([id, passed, question = 'q']) => ({ id, passed, question, type: 'Normal', expected: '', mustInclude: [], mustNotInclude: [] })) });
 
 test('groups tests by what changed', () => {

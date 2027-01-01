@@ -104,6 +104,7 @@ export function createApp({ stateDir = fileURLToPath(new URL('./var', import.met
     }
     if (route === 'GET /api/tests') return [200, store.tests()];
     if (route === 'GET /api/runs') return [200, runs.map(withoutResults).reverse()];
+    if (route === 'GET /api/runs/current') return [200, current];
     if (route === 'POST /api/runs') return [202, startRun(await readJson(req))];
     if (route === 'GET /api/compare') {
       const [before, after] = ['before', 'after'].map((name) => findRun(url.searchParams.get(name)));
@@ -136,7 +137,8 @@ export function createApp({ stateDir = fileURLToPath(new URL('./var', import.met
     try {
       // Stops another website from reaching this server through its own domain name.
       if (!/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(req.headers.host ?? '')) throw new HttpError(403, 'Open this app on localhost.');
-      const url = new URL(req.url, 'http://localhost');
+      const url = URL.parse(req.url, 'http://localhost');
+      if (!url) throw new HttpError(404, 'Not found.');
       if (url.pathname.startsWith('/api/')) {
         replyJson(...await handleApi(req, url));
         return;

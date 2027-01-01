@@ -34,7 +34,9 @@ test('full journey: run both versions, read the report, compare, survive a resta
   const first = await send('POST', '/api/runs', { agentId: 'shop-v1', threshold: 90 });
   assert.equal(first.status, 202);
   assert.equal((await send('POST', '/api/runs', { agentId: 'shop-v2', threshold: 90 })).status, 409);
+  assert.equal((await get('/api/runs/current')).body.id, first.body.id);
   const weak = await finish(first.body.id);
+  assert.equal((await get('/api/runs/current')).body, null);
   assert.equal(weak.summary.ready, false);
   assert.equal(weak.results.length, 40);
 
@@ -95,4 +97,5 @@ test('serves the page and nothing outside the public files', async () => {
   assert.match(await page.text(), /simulated/i);
   assert.equal((await fetch(`${base}/package.json`)).status, 404);
   assert.equal((await fetch(`${base}/..%2fpackage.json`)).status, 404);
+  assert.equal((await fetch(`${base}//`)).status, 404);
 });
