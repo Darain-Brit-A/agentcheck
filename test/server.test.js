@@ -8,7 +8,7 @@ import { createApp } from '../server.js';
 
 let server; let base; let dir;
 const start = async () => {
-  server = createApp({ stateDir: dir, delayMs: 0 });
+  server = createApp({ stateDir: dir, delayMs: 2 });
   await new Promise((done) => server.listen(0, '127.0.0.1', done));
   base = `http://127.0.0.1:${server.address().port}`;
 };
