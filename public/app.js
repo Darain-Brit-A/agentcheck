@@ -267,8 +267,9 @@ async function compareScreen(beforeId, afterId) {
   const group = (title, rows, open) => h('details', { open }, h('summary', null, `${title} (${rows.length})`), rows.map(card));
   return [
     ...heading('Compare', 'The same questions, before and after a change to the agent.'),
-    h('div', { class: 'card sides' }, h('label', null, 'Before', older), h('label', null, 'After', newer),
-      h('div', null, verdictTag(before)), h('div', null, verdictTag(after))),
+    h('div', { class: 'card sides' },
+      h('div', null, h('label', null, 'Before', older), verdictTag(before)),
+      h('div', null, h('label', null, 'After', newer), verdictTag(after))),
     group('↓ Got worse', groups.worse, true),
     group('↑ Got better', groups.better, true),
     group('= Stayed the same', groups.same, false),

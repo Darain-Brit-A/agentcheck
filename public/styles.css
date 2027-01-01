@@ -63,7 +63,8 @@ details { margin-bottom: 12px; }
 summary { cursor: pointer; padding: 10px 0; font-weight: 600; }
 progress { width: 100%; height: 14px; accent-color: var(--accent); }
 .error { color: var(--bad); font-weight: 600; }
-.sides { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+.sides { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.sides label { margin-bottom: 8px; }
 @media (max-width: 640px) {
   main { padding: 24px 16px 48px; }
   header, .notice { padding-left: 16px; padding-right: 16px; }
@@ -73,3 +74,4 @@ progress { width: 100%; height: 14px; accent-color: var(--accent); }
 .flat { margin: 0; font-size: 18px; }
 .inline { margin: 0; font-weight: 400; }
 .start { justify-content: flex-start; }
+.error:empty { margin: 0; }
