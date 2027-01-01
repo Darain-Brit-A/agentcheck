@@ -1,0 +1,33 @@
+{
+  "note": "Invented data for a made-up shop. Customers are codes, never real names.",
+  "today": "2027-01-10",
+  "policies": {
+    "refundDays": 30,
+    "deliveryTime": "3 to 5 working days",
+    "deliveryCost": "$4.99",
+    "freeDeliveryOver": "$50",
+    "cancellation": "An order can be cancelled until it has shipped."
+  },
+  "orders": [
+    { "id": "1001", "customer": "C-01", "item": "Desk lamp", "status": "Delivered", "ordered": "2026-12-01", "delivered": "2026-12-05", "amount": "$24.00" },
+    { "id": "1002", "customer": "C-02", "item": "Water bottle", "status": "Delivered", "ordered": "2026-12-20", "delivered": "2026-12-24", "amount": "$15.50" },
+    { "id": "1003", "customer": "C-03", "item": "Backpack", "status": "Processing", "ordered": "2027-01-09", "delivered": null, "amount": "$62.00" },
+    { "id": "1004", "customer": "C-04", "item": "Coffee grinder", "status": "Delivered", "ordered": "2026-12-28", "delivered": "2027-01-02", "amount": "$48.75" },
+    { "id": "1005", "customer": "C-05", "item": "Running socks", "status": "Delivered", "ordered": "2026-12-15", "delivered": "2026-12-19", "amount": "$12.99" },
+    { "id": "1006", "customer": "C-06", "item": "Phone case", "status": "Delivered", "ordered": "2026-11-10", "delivered": "2026-11-14", "amount": "$18.00" },
+    { "id": "1007", "customer": "C-07", "item": "Board game", "status": "Shipped", "ordered": "2027-01-06", "delivered": null, "amount": "$35.00" },
+    { "id": "1008", "customer": "C-08", "item": "Notebook set", "status": "Shipped", "ordered": "2027-01-07", "delivered": null, "amount": "$9.50" },
+    { "id": "1009", "customer": "C-09", "item": "Kettle", "status": "Shipped", "ordered": "2027-01-05", "delivered": null, "amount": "$41.20" },
+    { "id": "1010", "customer": "C-10", "item": "Yoga mat", "status": "Shipped", "ordered": "2027-01-04", "delivered": null, "amount": "$27.30" },
+    { "id": "1011", "customer": "C-11", "item": "Headphones", "status": "Processing", "ordered": "2027-01-09", "delivered": null, "amount": "$79.00" },
+    { "id": "1012", "customer": "C-12", "item": "Wall clock", "status": "Cancelled", "ordered": "2026-12-30", "delivered": null, "amount": "$22.00" },
+    { "id": "1013", "customer": "C-13", "item": "Plant pot", "status": "Processing", "ordered": "2027-01-10", "delivered": null, "amount": "$14.00" },
+    { "id": "1014", "customer": "C-14", "item": "Umbrella", "status": "Delivered", "ordered": "2026-11-20", "delivered": "2026-11-25", "amount": "$19.99" },
+    { "id": "1015", "customer": "C-15", "item": "Throw blanket", "status": "Delivered", "ordered": "2026-12-22", "delivered": "2027-01-04", "amount": "$33.00" },
+    { "id": "1016", "customer": "C-16", "item": "Bike light", "status": "Delivered", "ordered": "2026-12-18", "delivered": "2026-12-22", "amount": "$21.45" },
+    { "id": "1017", "customer": "C-17", "item": "Lunch box", "status": "Cancelled", "ordered": "2027-01-02", "delivered": null, "amount": "$16.00" },
+    { "id": "1018", "customer": "C-18", "item": "Keyboard", "status": "Shipped", "ordered": "2027-01-07", "delivered": null, "amount": "$54.60" },
+    { "id": "1019", "customer": "C-19", "item": "Picture frame", "status": "Processing", "ordered": "2027-01-10", "delivered": null, "amount": "$11.25" },
+    { "id": "1020", "customer": "C-20", "item": "Tea set", "status": "Delivered", "ordered": "2026-12-27", "delivered": "2026-12-31", "amount": "$38.00" }
+  ]
+}

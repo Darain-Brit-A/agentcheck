@@ -1,0 +1,13 @@
+{
+  "name": "agentcheck-practice",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Practice sample of AgentCheck. Uses a simulated agent, not a real Zia agent.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test \"test/*.test.js\"",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/*.js\" --test-coverage-include=server.js \"test/*.test.js\""
+  }
+}
